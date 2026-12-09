@@ -35,16 +35,9 @@ node --version
 npm --version
 ```
 
-Each command should print a version number. Then make sure the environment is up to date:
+Each command should print a version number.
 
-```bash
-sudo apt-get update
-sudo apt-get upgrade
-```
-
-Press `y` when prompted.
-
-Finally, check where you are in the file system:
+Next, check where you are in the file system:
 
 ```bash
 pwd
