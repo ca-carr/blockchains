@@ -60,7 +60,6 @@ By the end of this part, you should be able to:
 5. Commit `starter.py`, `requirements.txt` and `.gitignore`, but **not** `.venv/`. Check with `git status` before you commit.
 
 Questions:
-- What is a virtual environment, and why should we use one instead of installing packages system-wide?
 - Why is `.venv/` in `.gitignore`?
 - Why does the starter call `.encode("utf-8")` before hashing?
 
@@ -162,7 +161,7 @@ Questions:
 - Why does changing one early block affect every block after it?
 - Suppose an attacker wants to rewrite block 2 of a 100-block chain. How much work would they need to do compared with the honest miners? How does this relate to the security of Bitcoin?
 - Our blocks don't contain any data, such as transactions. Where would data go in the string, and what would happen to the hash if someone altered a transaction?
-- If two groups each mine a different valid block on top of the same previous block, which one is "the" chain? How does Bitcoin decide?
+- If two groups each mine a different valid block on top of the same previous block, which one is "the" chain? How would you decide? How does Bitcoin decide?
 
 ---
 
@@ -175,4 +174,3 @@ In your team repository, merged into `main` through pull requests:
 4. Your chain of at least 5 blocks, and a chain verifier (Part E)
 5. A `pow/ANSWERS.md` with your group's answers to the questions
 
-When you are done, tell the lecturer!
