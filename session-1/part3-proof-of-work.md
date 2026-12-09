@@ -1,6 +1,6 @@
 # Part 3: Proof of Work
 
-Blockchains such as Bitcoin use **proof of work** to decide who gets to add the next block. To win, a miner must find a number (a **nonce**) that makes the block's hash meet a target. Finding that number is slow, but anyone can check it with a single hash.
+Blockchains such as Bitcoin use **proof of work** to decide who gets to add the next block. To win, a miner must find a number (a **nonce**) that makes the block's hash meet a target. 
 
 In this part your group will build a small proof-of-work system in Python: a **verifier**, a **solver**, an adjustable **difficulty**, and finally a **chain** of linked blocks.
 
@@ -18,12 +18,10 @@ Do this in your **team repository** from Part 2, using the branch and pull reque
 
 For example, group 7 with nonce `123` hashes the string `ATU|group-07|123`.
 
-***Note: the steps below leave out detail on purpose, so that you can work it out.***
 - Work together
 - Read documentation
 - Ask your colleagues for help
-- Use tools, such as AI, but make sure your group can explain every line of your code
-- Ask the lecturer for help
+- Use the internet 
 
 ## Learning outcomes
 
@@ -32,7 +30,7 @@ By the end of this part, you should be able to:
 - Compute and compare SHA-256 digests in Python
 - Explain why proof of work is hard to solve but easy to verify
 - Measure how difficulty affects the time needed to find a solution
-- Explain how linking blocks by their hashes makes a chain tamper-evident
+- Explain the purpose in linking hashes
 
 ---
 
