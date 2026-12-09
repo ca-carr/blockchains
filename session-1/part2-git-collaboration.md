@@ -2,7 +2,7 @@
 
 Later in the course you will build blockchain projects in teams. In this part you will set up a shared repository with your teammates and practise the workflow you will use for the rest of the course: **branch → commit → push → pull request → review → merge**.
 
-> Form a team of **2–4 people** before you start. Decide who will be the **repository owner** (Person A). Everyone else is a **collaborator** (Person B, C, ...).
+> Form a team of **5 people** before you start. Your team will use **one** shared repository. Decide whose repository from Part 1 it will be: that person is the **repository owner** (Person A). Everyone else is a **collaborator** (Person B, C, D, E) and connects to Person A's repository.
 
 ## 2.1 Configure Git (everyone)
 
@@ -21,17 +21,17 @@ git config --global --list
 
 > In a Codespace, Git authentication with GitHub is handled for you, so you do not need to set up SSH keys or tokens.
 
-## 2.2 Create the team repository (Person A)
+## 2.2 Choose the team repository (Person A)
 
-1. On GitHub, click **+ → New repository**.
-2. Name it something like `blockchain-team-<team-name>`.
-3. Tick **Add a README file**.
-4. Choose a `.gitignore` template (e.g. `Node`).
-5. Click **Create repository**.
+The team uses Person A's repository from Part 1 (1.2). There is no need to create a new one, and no one should fork it.
+
+Optionally, rename it to something like `blockchain-team-<team-name>` under **Settings → General → Repository name**.
+
+Everyone else keeps their own Part 1 repository for personal practice, but all team work from now on happens in Person A's repository.
 
 ## 2.3 Add your teammates (Person A)
 
-1. In the new repository, go to **Settings → Collaborators**.
+1. In the team repository, go to **Settings → Collaborators**.
 2. Click **Add people** and enter each teammate's GitHub username.
 3. Each teammate must **accept the invitation**. It arrives by email, and also appears on GitHub under the bell icon or at `github.com/<owner>/<repo>/invitations`.
 

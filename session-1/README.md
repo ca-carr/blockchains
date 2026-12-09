@@ -13,24 +13,23 @@ Work through these in order:
 
 | Part | Description |
 |------|-------------|
-| [part1-environment.md](./part1-environment.md) | Create a GitHub account, fork the course repository and open a Codespace |
-| [part2-git-collaboration.md](./part2-git-collaboration.md) | Form a team, create a shared repository and practise the Git collaboration workflow |
+| [part1-environment.md](./part1-environment.md) | Create a GitHub account, start your own repository and open a Codespace |
+| [part2-git-collaboration.md](./part2-git-collaboration.md) | Form a team of 5, connect to one shared repository and practise the Git collaboration workflow |
 | [part3-proof-of-work.md](./part3-proof-of-work.md) | Build a proof-of-work verifier and solver, measure difficulty, and link blocks into a chain |
 | [git-cheatsheet.md](./git-cheatsheet.md) | Quick reference for the Git commands used throughout the course |
 
 ## How to approach these exercises
 
-- Work together. Most of this session is designed to be done in pairs or small groups.
+- Work together. Most of this session is designed to be done in small groups.
 - Read the documentation when you get stuck.
 - Ask your colleagues for help.
-- Use tools, such as AI, but make sure you understand what each command does.
-- Ask the lecturer for help.
+- Use the internet.
 
 ## Checkpoint
 
-Before moving on, make sure that:
+Before moving on, make sure that you have / can do the following:
 - [ ] You have a GitHub account
-- [ ] You have forked the course repository and opened it in a Codespace
+- [ ] You have started a repository and opened it in a Codespace
 - [ ] You know how to stop your Codespace when you are done
 - [ ] You are a collaborator on your team's shared repository
 - [ ] You have pushed a branch, opened a pull request and had it merged

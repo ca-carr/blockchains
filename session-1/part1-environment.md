@@ -1,24 +1,27 @@
 # Part 1: Setting Up Your Development Environment
 
-We will use **GitHub Codespaces** for development. A Codespace is a full development environment (VS Code, a terminal, Python, Node.js, Git) that runs in the cloud. You can use it on any machine with a browser, and everyone in the class gets the same setup.
+We will use **GitHub Codespaces** for development. A Codespace is a full development environment that runs in the cloud. You can use it on any machine with a browser, and everyone in the class gets the same setup.
 
 ## 1.1 Sign up for GitHub
 
 - Go to [github.com](https://github.com) and create a free account if you don't already have one.
-- Use a username you would be happy to show a future employer. Your GitHub profile can act as a portfolio.
+- Use a username you would be happy to be recognised by.
 
-> Students can apply for the [GitHub Student Developer Pack](https://education.github.com/pack). It gives you extra free Codespaces hours and other tools.
+> If applicable, students can apply for the [GitHub Student Developer Pack](https://education.github.com/pack). It gives you extra free Codespaces hours and other tools.
 
-## 1.2 Fork the course repository
+## 1.2 Create your own repository
 
-- Navigate to the course repository (your lecturer will provide the link).
-- Click the **Fork** button to create your own copy of the repository under your account.
+Do **not** fork the course repository. Start a new repository of your own:
 
-Question: What is the difference between a *fork* and a *clone*? Why might we want a fork here?
+1. On GitHub, click **+ → New repository**.
+2. Give it a name, e.g. `blockchain-<your-username>`.
+3. Tick **Add a README file**.
+4. Choose a `.gitignore` template (e.g. `Node`).
+5. Click **Create repository**.
 
 ## 1.3 Open a Codespace
 
-- Go to your forked repository on GitHub.
+- Go to your new repository on GitHub.
 - Click the green **<> Code** button and select the **Codespaces** tab.
 - Click **Create codespace on main**.
 
@@ -75,7 +78,7 @@ Inactive codespaces are deleted automatically after a period of time. **Anything
 
 You should now have:
 - A GitHub account
-- Your own fork of the course repository
+- Your own repository on GitHub
 - A running Codespace with `git`, `python3` and `node` available
 
 Continue to [part2-git-collaboration.md](./part2-git-collaboration.md).

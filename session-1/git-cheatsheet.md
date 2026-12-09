@@ -1,6 +1,6 @@
-# Git Cheat Sheet
+# Git Common Commands
 
-## Daily workflow
+## General 
 
 ```bash
 git checkout main            # switch to main
