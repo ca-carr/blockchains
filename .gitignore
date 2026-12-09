@@ -1,2 +1,10 @@
-# Unreleased exercises. Never committed or pushed; move a folder out of here to release it.
+# Only released material is tracked. Everything else at the top level is ignored by default.
+# To release a folder, add a "!/<folder>/" line below.
+/*
+!/.gitignore
+!/README.md
+!/.devcontainer/
+!/session-1/
+
+# Unreleased exercises (also covered by /* above). Backed up separately in a private repo.
 drafts/
