@@ -3,6 +3,7 @@
 In this first session you will:
 1. Set up a cloud-based development environment that you will use for all of the blockchain exercises.
 2. Set up Git and GitHub so that you can collaborate with your classmates on a shared repository.
+3. Work with your team to build a small proof-of-work system in Python.
 
 By the end of the session you should have a working Codespace and a shared team repository. Every team member should have pushed to it, opened a pull request, reviewed a pull request and resolved a merge conflict.
 
@@ -14,6 +15,7 @@ Work through these in order:
 |------|-------------|
 | [part1-environment.md](./part1-environment.md) | Create a GitHub account, fork the course repository and open a Codespace |
 | [part2-git-collaboration.md](./part2-git-collaboration.md) | Form a team, create a shared repository and practise the Git collaboration workflow |
+| [part3-proof-of-work.md](./part3-proof-of-work.md) | Build a proof-of-work verifier and solver, measure difficulty, and link blocks into a chain |
 | [git-cheatsheet.md](./git-cheatsheet.md) | Quick reference for the Git commands used throughout the course |
 
 ## How to approach these exercises
@@ -37,4 +39,4 @@ Before moving on, make sure that:
 
 ## Next
 
-Once the checkpoint is complete, continue to the session exercise.
+Once the checkpoint is complete, continue to [part3-proof-of-work.md](./part3-proof-of-work.md).

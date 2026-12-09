@@ -162,4 +162,4 @@ Your team should now have:
 - A `team/` directory with a file from every member, each added through a merged pull request
 - At least one merge conflict that was resolved and merged
 
-Return to the [session README](./README.md) and check off the checkpoint list.
+Return to the [session README](./README.md) and check off the checkpoint list, then continue to [part3-proof-of-work.md](./part3-proof-of-work.md).
