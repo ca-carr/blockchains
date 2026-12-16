@@ -153,7 +153,7 @@ tx = {
 }
 ```
 
-A transaction is only valid if every input is an unspent coin owned by the signer, and the outputs add up to no more than the inputs. Once a coin is spent, it is removed from the set.
+A transaction is only valid if every input is an unspent coin owned by the signer, and the outputs add up to no more than the inputs.
 
 You do not need to build this. Answer these questions:
 

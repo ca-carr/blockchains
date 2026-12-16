@@ -101,7 +101,7 @@ Together, fill in this table:
 
 ### Card 4: BN254
 
-1. BN254 is **pairing-friendly**. What can you do with a pairing that you can't do on an ordinary curve? (Two big answers: *BLS signatures* and *zk-SNARKs*.)
+1. BN254 is **pairing-friendly**. What can you do with a pairing that you can't do on an ordinary curve?
 2. It was designed for 128 bits of security. Since 2016 it is estimated at about 100 bits (search *exTNFS*). Why is it still widely used on Ethereum?
 3. Zcash used BN254 at launch and then moved away from it. Which curve did it move to, and why?
 
