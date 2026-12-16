@@ -1,8 +1,8 @@
 # Part 2: Choosing a Curve
 
-In Part 1 you signed messages with ECDSA on the **secp256k1** curve, the curve Bitcoin and Ethereum use. It is only one of many. Phones, web browsers, bank cards and other blockchains also sign with elliptic curves, and they often use **different** ones.
+In Part 1 you signed messages with ECDSA on the **secp256k1** curve, the curve Bitcoin and Ethereum use. It is only one of many. Phones, web browsers, bank cards and other blockchains also use elliptic curves, and they often different ones.
 
-A curve is a set of public numbers that everyone agrees on: an equation, a prime `p`, a starting point `G` and the number of points `n`. The signer and the verifier must use the same curve. Choosing one means trading off security, speed, size, hardware support, standards and **trust** in whoever picked the numbers.
+A curve is a set of public numbers that everyone agrees on: a prime `p`, a point `G` and the number of points `n`. The signer and the verifier must use the same curve. Choosing one means trading off security, speed, size, hardware support, standards and sometimes trust in whoever chose the curve.
 
 In this part your group will compare five curves:
 
@@ -25,7 +25,7 @@ By the end of this part, you should be able to:
 
 ---
 
-## Part A: The same message, three curves
+## Part A: The same message with three curves
 
 1. Copy [`curves.py`](./sig/curves.py) into your `sig/` directory and run it:
     ```bash
@@ -38,15 +38,15 @@ By the end of this part, you should be able to:
 Questions:
 
 1. The three curves give almost the same sizes. Why? What does "256" refer to?
-2. Ed25519 has no `sign_deterministic`, because every Ed25519 signature is deterministic. Why is that a safety feature? (Search for the *PlayStation 3 ECDSA* failure.)
+2. Ed25519 has no `sign_deterministic`, because every Ed25519 signature is deterministic. Why is that a safety feature?
 
 ---
 
 ## Part B: How hard is it to find a private key?
 
-A public key is `k × G`: the starting point `G` added to itself `k` times, where `k` is the private key. Going forwards is fast. Going backwards, from the public key to `k`, is called the **discrete logarithm problem**. The security of every curve in this part depends on it being hard.
+A public key is `k × G`: the starting point `G` added to itself `k` times, where `k` is the private key. Going one way is fast. Going backwards, from the public key to `k`, is called the **discrete logarithm problem**. The security of every curve in this part depends on it being difficult to reverse.
 
-To see *how* hard, attack curves that are deliberately tiny.
+To see *how* difficult, we will attack curves that are deliberately tiny.
 
 1. Copy [`toycurve.py`](./sig/toycurve.py) into your `sig/` directory and run it:
     ```bash
@@ -62,14 +62,14 @@ The best known attack on a good curve, **Pollard's rho**, is faster than trying 
 
 Questions:
 
-3. How does the time change as you add bits? Use your results to estimate how long your laptop would take to break a 256-bit key by trying every `k`.
-4. Bitcoin miners together compute about 10²¹ SHA-256 hashes every second. Suppose each of those were a step of Pollard's rho instead. Roughly how long would 2¹²⁸ steps take? Compare it with the age of the universe (about 4 × 10¹⁷ seconds).
+3. How does the time change as you add bits? Use your results to estimate how long your laptop would take to break a 256-bit key by trying every possible `k`.
+4. Bitcoin miners together compute about 10²¹ SHA-256 hashes every second. Suppose each of those were a step of Pollard's rho instead. Roughly how long would 2¹²⁸ steps take? You may compare with the age of the universe. 
 
 ---
 
 ## Part C: Curve experts
 
-Each person in your group takes **one** curve card below. Research the questions on your card using the internet and the standards documents, and write down your sources. Then explain your curve to the rest of your group in **2 minutes**. If your group has fewer than 5 people, leave out BLS12-381.
+Each person in your group takes **one** curve card below. Research the questions on your card using the internet and the standards documents, and write down your sources. Then explain your curve to the rest of your group in **2 minutes**. If your group has fewer than 5 people, you can each come back to BLS12-381.
 
 Together, fill in this table:
 
@@ -83,8 +83,8 @@ Together, fill in this table:
 
 ### Card 1: secp256k1
 
-1. Who decided to use it for Bitcoin, and why was it an unusual choice at the time?
-2. Is it approved by NIST for general use (see *NIST SP 800-186*)? Does your phone's secure hardware support it?
+1. Who decided to use it for Bitcoin, and why was it considered an unusual choice at the time?
+2. Is it approved by NIST for general use? Does your phone's secure hardware support it?
 3. In 2021 Bitcoin added Schnorr signatures on the same curve (*BIP-340*, part of *Taproot*). What can they do that ECDSA can't?
 
 ### Card 2: P-256
@@ -115,7 +115,7 @@ Together, fill in this table:
 
 ## Part D: Pick a curve
 
-Choose **two** of these scenarios, including scenario 5. For each one, choose a curve (or more than one, or none) and give **two reasons**.
+Choose **two** of these scenarios, including scenario 5. For each one, choose a curve (or more than one, or none) and give **two reasons** for your choice.
 
 1. **Passkey wallet.** A wallet that lets users approve Ethereum payments with Face ID or a fingerprint, using the secure chip already in their phone.
 2. **Bitcoin hardware wallet.** A small device that must work with existing Bitcoin and Ethereum wallets.
