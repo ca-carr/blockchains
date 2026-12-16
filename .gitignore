@@ -1,0 +1,7 @@
+# Only released material is tracked. Everything else at the top level is ignored by default.
+# To release a folder, add a "!/<folder>/" line below.
+/*
+!/.gitignore
+!/README.md
+!/.devcontainer/
+!/session-1/
