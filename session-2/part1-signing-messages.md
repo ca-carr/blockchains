@@ -6,9 +6,9 @@ Each user has a **key pair**:
 - A **private key**, which only the owner knows. It is used to **sign**.
 - A **public key**, which is shared with everyone. It is used to **verify**.
 
-Anyone with the public key can check that a signature was made by the matching private key. Nobody can make a valid signature without the private key.
+Anyone with the public key can check that a signature was made by the corresponding private key. Nobody should be able to make a valid signature without the private key.
 
-In this part your group will generate keys, sign text messages, verify them and swap signed messages with other groups. We use **ECDSA** on the **secp256k1** curve, the same scheme used by Bitcoin and Ethereum. In Part 2 you will compare it with other curves.
+In this part your group will generate keys, sign messages, verify them and swap signed messages with another group. We use **ECDSA** on the **secp256k1** curve, the same scheme used by Bitcoin and Ethereum. In Part 2 you will compare it with other curves.
 
 ## Learning outcomes
 
@@ -24,7 +24,7 @@ By the end of this part, you should be able to:
 
 ## Part A: Set up and run the starter
 
-1. In your team repository, create a `sig/` directory. Copy into it the files [`starter.py`](./sig/starter.py), [`requirements.txt`](./sig/requirements.txt) and [`.gitignore`](./sig/.gitignore) from the course repository's `session-2/sig/` directory.
+1. In your group repository, create a `sig/` directory. Copy into it the files [`starter.py`](./sig/starter.py), [`requirements.txt`](./sig/requirements.txt) and [`.gitignore`](./sig/.gitignore) from the course repository's `session-2/sig/` directory.
 
 2. Create and activate a virtual environment, and install the requirements, as you did in Session 1:
     ```bash
@@ -40,12 +40,13 @@ By the end of this part, you should be able to:
     ```
     It generates a new key pair, signs the message `hello blockchain`, and verifies the signature.
 
-4. Run it two or three more times and compare the output.
+4. Run it two more times and compare the output.
 
 Questions:
-- Which values change each time you run the starter? Why?
-- How long, in bytes, are the private key, the public key and the signature?
-- Read the `.gitignore`. Why does it list `*.key` and `private*`?
+
+1. Which values change each time you run the starter? Why?
+2. How long, in bytes, are the private key, the public key and the signature?
+3. Read the `.gitignore`. Why does it list `*.key` and `private*`?
 
 ---
 
@@ -62,9 +63,10 @@ Then add a way to **load** both keys back from their files. The `ecdsa` library 
 Check that `git status` does **not** show your private key file before you commit.
 
 Questions:
-- Given a public key, can you work out the private key? Why or why not?
-- Given a private key, can you work out the public key? Try it.
-- In proof of work, the solver did lots of work and the verifier did very little. Is there a similar imbalance here? Between which two things?
+
+4. Given a public key, can you work out the private key? Why or why not?
+5. Given a private key, can you work out the public key? Demonstrate it.
+6. In proof of work, the solver does a lot of work and the verifier does very little. Is there a similar imbalance here, and if so, between which two tasks? Give evidence.
 
 ---
 
@@ -79,68 +81,70 @@ Create two scripts:
 
 **`verify.py`** takes a public key, a message and a signature (all as hex or text) and reports whether the signature is **valid** or **invalid**. It must not need any private key.
 
-Use `sign_deterministic` to sign. When verifying, a bad signature raises `BadSignatureError`, so catch it and report "invalid" rather than crashing.
-
-Test your verifier with these vectors. They were all created with the lecturer's demo key, whose public key is:
+Test your verifier with the four vectors below. They use these two public keys and two signatures:
 
 ```
-0270c23382aa04ac7d3bf7aced1a42cde1609026e64fa2a015229cc01e1f507fc4
+Key X:        0270c23382aa04ac7d3bf7aced1a42cde1609026e64fa2a015229cc01e1f507fc4
+Key Y:        02c5ee688f0251fdc5cfd9cb7a95da9639bec3c1485201fcd9a7450731de9f653b
+
+Signature S1: 7928558abd880b407a8dbbaa904ea512ad411dd5c42e0d536a5cc4b333bcd57bd8bae618c5db2a733300e5f817d9bfd2aff09cbb8d8bf11c2c5d901053eff13f
+Signature S2: 7928558abd880b407a8dbbaa904ea512ad411dd5c42e0d536a5cc4b333bcd57bd8bae618c5db2a733300e5f817d9bfd2aff09cbb8d8bf11c2c5d901053eff130
 ```
 
-The valid signature for the message `ATU|group-00|hello` is:
+Run `verify.py` on each vector and fill in the last column.
 
-```
-7928558abd880b407a8dbbaa904ea512ad411dd5c42e0d536a5cc4b333bcd57bd8bae618c5db2a733300e5f817d9bfd2aff09cbb8d8bf11c2c5d901053eff13f
-```
-
-| # | Public key | Message | Signature | Valid? |
-|---|------------|---------|-----------|--------|
-| 1 | lecturer's | `ATU\|group-00\|hello` | the valid signature above | ✅ yes |
-| 2 | lecturer's | `ATU\|group-00\|hello` | the valid signature with its **last** character changed from `f` to `0` | ❌ no |
-| 3 | lecturer's | `ATU\|group-00\|Hello` | the valid signature above | ❌ no |
-| 4 | `02c5ee688f0251fdc5cfd9cb7a95da9639bec3c1485201fcd9a7450731de9f653b` | `ATU\|group-00\|hello` | the valid signature above | ❌ no |
+| Vector | Public key | Message | Signature | Valid? |
+|--------|------------|---------|-----------|--------|
+| A | Key Y | `ATU\|group-00\|hello` | S1 | |
+| B | Key X | `ATU\|group-00\|Hello` | S1 | |
+| C | Key X | `ATU\|group-00\|hello` | S1 | |
+| D | Key X | `ATU\|group-00\|hello` | S2 | |
 
 Questions:
-- Vectors 2, 3 and 4 fail for three different reasons. What is each reason?
-- In vector 3 only one letter changed. What property of the hash function, from Session 1, explains why the signature no longer matches?
-- Sign the same message twice with `sign_deterministic`. Then sign it twice with `sign` instead. What is different? Why might you prefer one over the other? (Search for *RFC 6979* and the *PlayStation 3 ECDSA* failure.)
+
+7. Which vectors are valid? For each invalid one, what is different from a valid vector, and why does that make it fail?
+8. Compare the messages and signatures closely. Some differ by a single character. Why is a small change enough to make verification fail? Which property of hash functions explains this?
+9. Sign the same message twice with `sign_deterministic`. Then sign it twice with `sign` instead. What is different? Why might you prefer one over the other? (Search for *RFC 6979* and the *PlayStation 3 ECDSA* failure.)
 
 ---
 
-## Part D: Swap signed messages with other groups
+## Part D: Swap signed messages with another group
 
-1. Each group adds its public key to a shared list. Your lecturer will tell you where, for example a shared document or a file in a class repository. Label it with your group number.
-2. Sign a message of the form `ATU|group-XX|<any text you like>` and send the message and signature to another group. Send them through a different channel from the public key list, for example chat or email.
-3. Verify the messages you receive using the sender's public key from the shared list.
-4. **Forge one.** Take a message and signature you received, change the text, and send it to a third group, claiming it came from the original sender. Does their verifier catch it?
+Find another group to work with.
+
+1. Swap public keys with the other group.
+2. Sign a message of the form `ATU|group-XX|<any text you like>` and send the message and signature to the other group.
+3. Verify the message you receive using the other group's public key.
+4. **Forge one.** Change the text of a message you have signed, keep the old signature, and send it to the other group as if it were genuine. Does their verifier catch it?
 
 Questions:
-- Why should the public key come from a different place than the message and signature?
-- Suppose an attacker edits the shared public key list and replaces your public key with their own. What could they then do? How do real systems try to prevent this?
-- A message signed by group 3 says `ATU|group-03|pay group-05 10 coins`. Group 5 receives it and forwards the same message and signature to the lecturer a second time. Is the signature still valid? Why is this a problem if the message is a payment? (You will fix this in Part 3.)
+
+10. How do you know the public key you received really belongs to the other group? Why might it be safer to get the key through a different channel from the message and signature?
+11. Suppose an attacker replaced the other group's public key with their own before it reached you. What could they then do? How do real systems try to prevent this?
+12. A message signed by group 3 says `ATU|group-03|pay group-05 10 coins`. Group 5 receives it and later presents the same message and signature a second time. Is the signature still valid? Why is this a problem if the message is a payment?
 
 ---
 
 ## Part E: What a signature proves
 
-Discuss these as a group and write your answers in `sig/ANSWERS.md`.
+Discuss these as a group.
 
-- A valid signature proves the signer **had** the private key. Does it prove **who** the signer is?
-- A valid signature proves the message has not changed **since** it was signed. Does it prove **when** it was signed?
-- If you lose your private key, what happens to anything that belongs to your public key?
-- If someone steals your private key, can you "cancel" it? Compare this with what happens when you lose a bank card.
-- Bitcoin addresses are not public keys. They are a hash of the public key. Compute the SHA-256 of your public key's bytes and take the first 40 hex characters as a simple *address*. What might be the benefits of sharing an address rather than a public key?
+13. A valid signature proves the signer **had** the private key. Does it prove **who** the signer is?
+14. A valid signature proves the message has not changed **since** it was signed. Does it prove **when** it was signed?
+15. If you lose your private key, what happens to anything that belongs to your public key?
+16. If someone steals your private key, can you "cancel" it? Compare this with what happens when you lose a bank card.
+17. Bitcoin addresses are not public keys. They are a hash of the public key. Compute the SHA-256 of your public key's bytes and take the first 40 hex characters as a simple *address*. What might be the benefits of sharing an address rather than a public key?
 
 ---
 
 ## Deliverables
 
-In your team repository, merged into `main` through pull requests:
-1. `sig/starter.py`, `sig/requirements.txt` and `sig/.gitignore` (Part A)
-2. `sig/keygen.py`, with your group's **public** key committed, and your private key **not** committed (Part B)
-3. `sig/sign.py` and `sig/verify.py`, with the results for all four test vectors (Part C)
-4. A message signed by another group, and your verifier's output for it (Part D)
-5. A `sig/ANSWERS.md` with your group's answers to the questions
+Your **answers sheet**, sent to the module convenor, with your group number and:
+1. Your answers to every question in this part
+2. What your verifier says for each test vector
+3. The message and signature you received from the other group, and your verifier's output for it
+
+Your code also goes in your group repository, merged into `main` through pull requests: `sig/keygen.py`, `sig/sign.py` and `sig/verify.py`, with your **public** key committed and your private key **not** committed.
 
 ## Next
 

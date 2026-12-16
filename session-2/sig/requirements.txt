@@ -1,4 +1,2 @@
 # ecdsa: elliptic-curve signatures on secp256k1 (Bitcoin, Ethereum), P-256 (NIST) and Ed25519.
 ecdsa
-# py_ecc: the Ethereum Foundation's pairing-friendly curves, BN254 and BLS12-381 (Part 2, Part E).
-py_ecc
