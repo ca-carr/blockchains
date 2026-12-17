@@ -76,9 +76,9 @@ Questions:
 
 ## Part B: A ledger of balances
 
-A valid signature shows that the sender **asked** for the payment. It does not show that they can **afford** it. For that, the system needs to know everyone's balance.
+A valid signature shows that the sender **formed** for the payment, but it does not show that they can actually **afford** it. For that, the system needs to know the sender's balance.
 
-Money cannot appear from nowhere, or anyone could pay themselves. In our system, money only exists if it was there at the start. We call this the **genesis allocation**:
+In our system, money only exists if it was there at the start. We can call this the **genesis allocation**:
 
 ```python
 genesis = {
@@ -94,8 +94,7 @@ Write a `Ledger` class that:
 
 `apply` should only accept a transaction if:
 1. The signature is valid
-2. The amount is a positive whole number
-3. The sender's balance is at least the amount
+2. The sender's balance is at least the amount
 
 If the transaction is accepted, move the amount from the sender to the recipient. If it is rejected, change nothing.
 
@@ -104,7 +103,7 @@ Test it with two of your own keys, starting from the genesis above. Try a paymen
 Questions:
 
 3. Your ledger was tested with a payment of 30, a payment of 500, a payment with a bad signature and a payment of `-50`. Which were accepted, and why was each of the others rejected?
-4. What would a payment of `-50` do if your ledger did not check that the amount is positive?
+4. What would /did a negative payment do?
 5. In Bitcoin, new coins are created as a reward for the miner of each block. Who should be allowed to create new money in your system, and how?
 
 ---
@@ -155,9 +154,9 @@ tx = {
 
 A transaction is only valid if every input is an unspent coin owned by the signer, and the outputs add up to no more than the inputs.
 
-You do not need to build this. Answer these questions:
+Try to build this, then answer these questions:
 
-9. There is no nonce in this model. How does it still stop replays?
+9. There is no nonce in this model. How does it still stop replay attacks?
 10. How would you work out someone's **balance** in the UTXO model?
 11. What should happen if the outputs total **less** than the inputs?
 12. Give one advantage of each model.
