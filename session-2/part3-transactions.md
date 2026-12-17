@@ -2,14 +2,14 @@
 
 In Part 1 you signed text strings. A payment is also just a message, for example *"send 10 coins from me to group 5"*. If the sender signs it, anyone can check that the sender really asked for it.
 
-A signature alone is not enough, though. Before accepting a payment, the network also needs to know:
+A signature alone is not enough. Before accepting a payment, the network also needs to know:
 - **Does the sender actually have the money?**
 - **Where did that money come from in the first place?**
-- **Has this exact payment already been made?**
+- **Has this payment already been made?**
 
 There is no bank to ask. Every participant must be able to answer these questions for themselves, using only public data. In this part your group will build a small **ledger** that does this.
 
-Keep working in the `sig/` directory, or create a new `ledger/` directory that reuses your key and signing code from Part 1. The test vector below uses secp256k1.
+You may keep working in the `sig/` directory, or create a new `ledger/` directory that reuses your key and signing code from Part 1. The test vector below uses secp256k1.
 
 ## Learning outcomes
 
@@ -33,7 +33,7 @@ tx = {
 }
 ```
 
-To sign it, we must first turn it into bytes. Python can turn the same dictionary into text in many ways, with different key orders and spacing, and each version would give a different signature. Everyone must agree on **one** exact form, called the **canonical** form. Use:
+To sign it, we must first turn it into bytes. Python can turn the same dictionary into text in many ways, with different key orders and spacing, and each version would give a different signature. Everyone must agree on **one** exact form, which we call the **canonical** form. Use:
 
 ```python
 json.dumps(tx, sort_keys=True, separators=(",", ":"))
@@ -49,7 +49,7 @@ Write two functions:
 - `sign_transaction(tx, private_key)`: returns a signed transaction
 - `verify_transaction(signed_tx)`: returns `True` if the signature is valid for the `from` public key
 
-The verifier gets the public key from the transaction itself. The transaction says who it is from, and the signature proves it.
+The verifier gets the public key from the transaction itself. The transaction says who it is from, and the signature is intended to prove it.
 
 Test with this transaction. Its canonical form is:
 
